@@ -36,7 +36,14 @@
 .debtPersonPayBtn{border:0;border-radius:9px;background:#3155ae;color:#fff;padding:10px;font-size:12px;font-weight:650;cursor:pointer}
 .debtPersonExpanded>.debtPayAllBtn{display:block;margin-top:10px;width:100%;text-align:center}
 @media(max-width:420px){.debtPersonDebtItem{align-items:stretch;flex-direction:column}.debtPersonPayBtn{width:100%}}
-.debtPersonPaid{color:#168050!important;font-weight:700}.debtPersonUnpaid{color:#b16b0a!important;font-weight:600}.debtPersonDebtItem .debtPersonItemMain small{display:block;margin-top:4px}</style><style>#syncBar{background:#e7efff;border:1px solid #c9d9ff;padding:12px 16px;border-radius:14px;margin:10px 0;color:#284577;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#syncBar button{border:0;background:#3155ae;color:#fff;border-radius:9px;padding:8px 13px}#legacyBox{margin-top:12px;padding:12px;background:#fff;border-radius:12px}#legacyBox select{margin:6px 0}</style><style>
+.debtPersonPaid{color:#168050!important;font-weight:700}.debtPersonUnpaid{color:#b16b0a!important;font-weight:600}.debtPersonDebtItem .debtPersonItemMain small{display:block;margin-top:4px}
+.billNameWrap{position:relative}
+.billNameSuggestions[hidden]{display:none!important}
+.billNameSuggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;max-height:220px;overflow-y:auto;overscroll-behavior:contain;z-index:115;background:#fff;border:1px solid #d4dff1;box-shadow:0 12px 28px #13255028;border-radius:13px;padding:5px}
+.billNameSuggestion{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #eef1f7;border-radius:7px;padding:12px 14px;font-size:15px;color:#203455;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.billNameSuggestion:last-child{border-bottom:0}
+.billNameSuggestion:hover,.billNameSuggestion:focus{background:#eaf0ff;outline:none}
+</style><style>#syncBar{background:#e7efff;border:1px solid #c9d9ff;padding:12px 16px;border-radius:14px;margin:10px 0;color:#284577;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#syncBar button{border:0;background:#3155ae;color:#fff;border-radius:9px;padding:8px 13px}#legacyBox{margin-top:12px;padding:12px;background:#fff;border-radius:12px}#legacyBox select{margin:6px 0}</style><style>
 .summaryBox{background:#fff;border-radius:16px;padding:14px;margin:15px 0;box-shadow:0 2px 12px #1a2e5108}.summaryBox h3{margin:0 0 10px}.summaryLine{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1fa;cursor:pointer;transition:.12s;background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}.summaryLine:hover,.summaryLine:focus-visible{background:#f4f7ff;padding-left:8px;padding-right:8px;outline:none}.summaryLine:last-child{border:0}.summaryLine b{white-space:nowrap}.summaryLine small{display:block;color:#68778e}.summaryDetail{margin-top:10px;background:#f7f9fd;border:1px solid #e4e9f3;border-radius:13px;padding:10px}.summaryDetailTitle{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.summaryDetailTitle b{font-size:14px}.summaryDetailClose{border:0;background:#e9edf5;border-radius:8px;padding:6px 9px;color:#425477}.summaryDetailItem{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #e5eaf2;font-size:13px}.summaryDetailItem small{color:#748198;display:block}.summaryDetailItem b{white-space:nowrap}.inlineAdd{display:flex;gap:8px;align-items:center;margin-top:8px}.inlineAdd input{flex:1;min-width:0}.inlineAdd button{border:0;border-radius:10px;background:#304fa8;color:white;padding:12px}.hintMini{font-size:12px;color:#67758c}
 </style></head><body><script>
 (function(){
@@ -52,7 +59,7 @@
 <div class="overlay" id="debtOverlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="debtTitle"><div class="split"><h2 id="debtTitle">Ghi khoản nợ</h2><button type="button" class="smallbtn" id="closeDebt">✕ Đóng</button></div><form id="debtForm"><label for="debtDirection">Loại khoản nợ</label><select id="debtDirection"><option value="i_owe">🔴 Tôi nợ người khác</option><option value="owe_me">🟢 Người khác nợ tôi</option></select><label for="debtPerson">Tên người</label><input required maxlength="80" id="debtPerson" list="debtPeopleOptions" autocomplete="off" placeholder="Gõ tên để chọn, hoặc nhập tên mới"><datalist id="debtPeopleOptions"></datalist><label for="debtAmount">Số tiền nợ</label><input id="debtAmount" required inputmode="numeric" placeholder="Ví dụ: 500.000"><label for="debtDate">Ngày ghi nợ</label><input type="date" id="debtDate" required><label for="debtNote">Ghi chú</label><input id="debtNote" maxlength="150" placeholder="Ví dụ: Vay mua đồ"><button class="primary" type="submit">✓ Lưu khoản nợ</button></form></div></div>
 <div class="overlay" id="payOverlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle"><div class="split"><h2 id="payTitle">Gạch nợ</h2><button class="smallbtn" type="button" id="closePay">✕ Đóng</button></div><p class="subtitle" id="payInfo"></p><form id="payForm"><label for="payAmount">Số tiền đã trả / đã nhận</label><input id="payAmount" required inputmode="numeric"><label for="payDate">Ngày thanh toán</label><input id="payDate" type="date" required><button class="primary" type="submit">✓ Xác nhận gạch nợ</button></form></div></div>
 
-<div class="overlay" id="billOverlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="billTitle"><div class="split"><h2 id="billTitle">Thêm hóa đơn</h2><button type="button" class="smallbtn" id="closeBill">✕ Đóng</button></div><form id="billForm"><label for="billProvider">Tên đơn vị / nội dung hóa đơn *</label><input id="billProvider" required maxlength="120" placeholder="Ví dụ: Cấp nước Nam Định"><label for="billType">Loại hóa đơn</label><select id="billType"><option value="">Khác</option><option value="electric">⚡ Tiền điện</option><option value="water">💧 Tiền nước</option></select><label for="billAmount">Số tiền</label><input id="billAmount" inputmode="numeric" placeholder="Ví dụ: 110.745"><label for="billDate">Ngày hóa đơn / thanh toán *</label><input id="billDate" type="date" required><label for="billNote">Ghi chú</label><textarea id="billNote" rows="2" maxlength="500" placeholder="Ví dụ: Tiền nước tháng 10/2026"></textarea><button class="primary" type="submit">✓ Lưu hóa đơn</button><button class="danger" id="billDelete" type="button" hidden>🗑 Xóa hóa đơn này</button></form></div></div><div class="overlay" id="taskOverlay"><div class="sheet" role="dialog" aria-modal="true"><div class="split"><h2 id="taskTitle">Thêm việc cần làm</h2><button class="smallbtn" id="closeTask">✕ Đóng</button></div><form id="taskForm"><label for="taskName">Tên công việc *</label><input id="taskName" required maxlength="150" placeholder="Ví dụ: Thanh toán tiền điện"><label for="taskNotes">Ghi chú</label><textarea id="taskNotes" rows="2" maxlength="500" placeholder="Chi tiết nếu cần..."></textarea><label for="deadlineDay">Hạn hoàn thành * (giờ 24h)</label><div class="deadlineRow"><input id="deadlineDay" type="date" required aria-label="Ngày hoàn thành"><input id="deadlineClock" type="text" required inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="23:30" title="Nhập giờ 24h, ví dụ 23:30" aria-label="Giờ hoàn thành dạng 24h"></div><input id="taskDeadline" type="hidden"><label for="taskRemind">Nhắc trước hạn</label><select id="taskRemind"><option value="0">Đúng giờ</option><option value="5">5 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="1440">1 ngày</option></select><label for="taskRepeat">Nhắc lại khi quá hạn (đến khi hoàn thành)</label><select id="taskRepeat"><option value="0">Không nhắc lại</option><option value="5">Mỗi 5 phút</option><option value="15">Mỗi 15 phút</option><option value="30">Mỗi 30 phút</option><option value="60">Mỗi 1 giờ</option><option value="180">Mỗi 3 giờ</option><option value="1440">Mỗi ngày</option></select><button class="primary" type="submit">✓ Lưu công việc</button><button class="danger" id="taskDelete" type="button" hidden>🗑 Xóa công việc</button></form></div></div>
+<div class="overlay" id="billOverlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="billTitle"><div class="split"><h2 id="billTitle">Thêm hóa đơn</h2><button type="button" class="smallbtn" id="closeBill">✕ Đóng</button></div><form id="billForm"><label for="billProvider">Tên đơn vị / nội dung hóa đơn *</label><div class="billNameWrap"><input id="billProvider" required maxlength="120" autocomplete="off" aria-autocomplete="list" aria-controls="billNameSuggestions" aria-expanded="false" placeholder="Nhập tên, ví dụ: Bà, Nhà, Bác Thủy"><div id="billNameSuggestions" class="billNameSuggestions" role="listbox" hidden></div></div><label for="billType">Loại hóa đơn</label><select id="billType"><option value="">Khác</option><option value="electric">⚡ Tiền điện</option><option value="water">💧 Tiền nước</option></select><label for="billAmount">Số tiền</label><input id="billAmount" inputmode="numeric" placeholder="Ví dụ: 110.745"><label for="billDate">Ngày hóa đơn / thanh toán *</label><input id="billDate" type="date" required><label for="billNote">Ghi chú</label><textarea id="billNote" rows="2" maxlength="500" placeholder="Ví dụ: Tiền nước tháng 10/2026"></textarea><button class="primary" type="submit">✓ Lưu hóa đơn</button><button class="danger" id="billDelete" type="button" hidden>🗑 Xóa hóa đơn này</button></form></div></div><div class="overlay" id="taskOverlay"><div class="sheet" role="dialog" aria-modal="true"><div class="split"><h2 id="taskTitle">Thêm việc cần làm</h2><button class="smallbtn" id="closeTask">✕ Đóng</button></div><form id="taskForm"><label for="taskName">Tên công việc *</label><input id="taskName" required maxlength="150" placeholder="Ví dụ: Thanh toán tiền điện"><label for="taskNotes">Ghi chú</label><textarea id="taskNotes" rows="2" maxlength="500" placeholder="Chi tiết nếu cần..."></textarea><label for="deadlineDay">Hạn hoàn thành * (giờ 24h)</label><div class="deadlineRow"><input id="deadlineDay" type="date" required aria-label="Ngày hoàn thành"><input id="deadlineClock" type="text" required inputmode="numeric" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" placeholder="23:30" title="Nhập giờ 24h, ví dụ 23:30" aria-label="Giờ hoàn thành dạng 24h"></div><input id="taskDeadline" type="hidden"><label for="taskRemind">Nhắc trước hạn</label><select id="taskRemind"><option value="0">Đúng giờ</option><option value="5">5 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="1440">1 ngày</option></select><label for="taskRepeat">Nhắc lại khi quá hạn (đến khi hoàn thành)</label><select id="taskRepeat"><option value="0">Không nhắc lại</option><option value="5">Mỗi 5 phút</option><option value="15">Mỗi 15 phút</option><option value="30">Mỗi 30 phút</option><option value="60">Mỗi 1 giờ</option><option value="180">Mỗi 3 giờ</option><option value="1440">Mỗi ngày</option></select><button class="primary" type="submit">✓ Lưu công việc</button><button class="danger" id="taskDelete" type="button" hidden>🗑 Xóa công việc</button></form></div></div>
 <div class="overlay" id="logOverlay"><div class="sheet" role="dialog" aria-modal="true"><div class="split"><h2>📜 Nhật ký dữ liệu</h2><button class="smallbtn" id="closeLog">✕ Đóng</button></div><p class="hint">Ghi lại mỗi lần lưu thay đổi thu chi, sổ nợ và việc cần làm. Nhật ký không thay thế bản sao lưu.</p><div id="logList" class="logbox"></div></div></div>
 <div id="toast"></div>
 <script>
@@ -427,8 +434,62 @@ function billExportSummaryImage(){
   document.body.append(a);a.click();a.remove();
  }catch(err){alert('Không xuất được ảnh: '+err.message)}
 }
-function billOpen(b){billEditing=b?.id||null;bill$('billTitle').textContent=b?'Sửa hóa đơn':'Thêm hóa đơn';bill$('billProvider').value=b?billName(b):'';bill$('billType').value=['water','electric'].includes(b?.type)?b.type:'';bill$('billAmount').value=b?.amount?new Intl.NumberFormat('vi-VN').format(b.amount):'';bill$('billDate').value=b?billDateValue(b)||billToday():billToday();bill$('billNote').value=b?.note||'';bill$('billDelete').hidden=!b;bill$('billOverlay').classList.add('show')}
-function billClose(){bill$('billOverlay').classList.remove('show');billEditing=null}
+// Gợi ý tên từ toàn bộ hóa đơn đã lưu (mọi tháng); không tạo dữ liệu mới.
+function billNameSearchKey(v){
+ return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi');
+}
+function billSuggestionNames(){
+ const names=new Map();
+ for(const b of bills){
+  const name=billName(b).replace(/\s+/g,' ').trim();
+  if(!name||name==='Hóa đơn')continue;
+  const key=billNameSearchKey(name);
+  if(key&&!names.has(key))names.set(key,name);
+ }
+ return [...names.values()].sort((a,b)=>a.localeCompare(b,'vi'));
+}
+function billHideNameSuggestions(){
+ const suggestions=bill$('billNameSuggestions');
+ suggestions.hidden=true;suggestions.replaceChildren();
+ bill$('billProvider').setAttribute('aria-expanded','false');
+}
+function billShowNameSuggestions(){
+ const input=bill$('billProvider'),list=bill$('billNameSuggestions');
+ const query=billNameSearchKey(input.value);
+ const options=billSuggestionNames().filter(name=>billNameSearchKey(name).includes(query)).slice(0,12);
+ list.replaceChildren();
+ if(!options.length){billHideNameSuggestions();return}
+ for(const name of options){
+  const option=document.createElement('button');
+  option.type='button';option.className='billNameSuggestion';
+  option.setAttribute('role','option');option.textContent=name;
+  option.addEventListener('pointerdown',e=>e.preventDefault());
+  option.onclick=()=>{input.value=name;billHideNameSuggestions();input.focus()};
+  list.append(option);
+ }
+ list.hidden=false;input.setAttribute('aria-expanded','true');
+}
+bill$('billProvider').addEventListener('input',billShowNameSuggestions);
+bill$('billProvider').addEventListener('focus',billShowNameSuggestions);
+bill$('billProvider').addEventListener('keydown',e=>{
+ if(e.key==='Escape'){billHideNameSuggestions();return}
+ if(e.key==='ArrowDown'&&!bill$('billNameSuggestions').hidden){
+  const first=bill$('billNameSuggestions').querySelector('button');
+  if(first){e.preventDefault();first.focus()}
+ }
+});
+bill$('billNameSuggestions').addEventListener('keydown',e=>{
+ const items=[...bill$('billNameSuggestions').querySelectorAll('button')];
+ const pos=items.indexOf(document.activeElement);
+ if(e.key==='Escape'){e.preventDefault();billHideNameSuggestions();bill$('billProvider').focus()}
+ if(e.key==='ArrowDown'&&pos>=0){e.preventDefault();items[Math.min(items.length-1,pos+1)].focus()}
+ if(e.key==='ArrowUp'&&pos>=0){e.preventDefault();if(pos===0)bill$('billProvider').focus();else items[pos-1].focus()}
+});
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('.billNameWrap'))billHideNameSuggestions();
+});
+function billOpen(b){billEditing=b?.id||null;bill$('billTitle').textContent=b?'Sửa hóa đơn':'Thêm hóa đơn';bill$('billProvider').value=b?billName(b):'';bill$('billType').value=['water','electric'].includes(b?.type)?b.type:'';bill$('billAmount').value=b?.amount?new Intl.NumberFormat('vi-VN').format(b.amount):'';bill$('billDate').value=b?billDateValue(b)||billToday():billToday();bill$('billNote').value=b?.note||'';bill$('billDelete').hidden=!b;billHideNameSuggestions();bill$('billOverlay').classList.add('show')}
+function billClose(){billHideNameSuggestions();bill$('billOverlay').classList.remove('show');billEditing=null}
 function parseBillAmount(v){const n=String(v||'').replace(/[^0-9]/g,'');return n?Number(n):0}
 // Nhập riêng phần bills từ JSON sao lưu, không đòi danh sách transactions.
 // Gộp theo ID để không tạo trùng, không thay thế hóa đơn hiện tại.
